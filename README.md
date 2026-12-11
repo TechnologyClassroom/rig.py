@@ -1,15 +1,15 @@
 # rig.py and rtog.py
 
 `rig.py` is the Random Identity Generator (RIG) ported to Python.
-[rig.py](https://github.com/TechnologyClassroom/rig.py) can be used to fill
-development databases with dummy data, build characters for a story, come up
+[rig.py](https://github.com/TechnologyClassroom/rig.py) can be used to generate
+dummy data for development databases, build characters for a story, come up
 with a name a child, or convincingly fool telemarketers with misinformation.
 
 `rtog.py` is the Random Technology Organization Generator (RTOG) which
-generates real and ficticious technology organizations. Often times the results
-are satiracal. rtog.py can be used to generate organization names in a test
-database, come up with a new technology non-profit, build organizations for a
-fiction story, or start a new religious following.
+generates potentially real and ficticious technology organizations. Often times
+the results are satiracal. rtog.py can be used to generate organization names
+in a test database, come up with a new technology non-profit, build
+organizations for a fiction story, or start a new religious following.
 
 Michael McMahon
 
