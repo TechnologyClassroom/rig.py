@@ -63,13 +63,15 @@ List all switches.
 Prints this output:
 
 ```
-usage: rig.py [-h] [-F] [-c COUNT] [-d DDIR] [-f] [-m]
+usage: rig.py [-h] [-F] [--only {name,address,phone}] [-c COUNT] [-d DDIR] [-f] [-m]
 
 rig.py is a Random Identity Generator ported from rig.
 
 options:
   -h, --help            show this help message and exit
   -F, --fake            Choose only fake phone numbers 555-0100 - 555-0199.
+  --only {name,address,phone}
+                        Print only the selected part of each identity.
   -c COUNT, --count COUNT
                         Generate N number of identities.
   -d DDIR, --datadir DDIR
@@ -77,6 +79,13 @@ options:
   -f, --fem             Choose only feminine names.
   -m, --masc            Choose only masculine names.
 ```
+
+Print just one part of each identity. Names and phone numbers use one line
+per record. A blank line separates two-line addresses.
+
+    python3 rig.py --only name -c 5
+    python3 rig.py --only address
+    python3 rig.py --only phone -F -c 3
 
 Generate a feminine identity.
 

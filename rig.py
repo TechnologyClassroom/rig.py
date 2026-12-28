@@ -36,6 +36,8 @@ parser = ArgumentParser(
     description='rig.py is a Random Identity Generator ported from rig.')
 parser.add_argument('-F', '--fake', action="store_true",
                     help='Choose only fake phone numbers 555-0100 - 555-0199.')
+parser.add_argument('--only', choices=('name', 'address', 'phone'),
+                    help='Print only the selected part of each identity.')
 parser.add_argument('-c', '--count', action='store', dest='count', default=1,
                     type=int, help='Generate N number of identities.')
 parser.add_argument('-d', '--datadir', action='store', dest='ddir',
@@ -65,7 +67,7 @@ def random_line(afile):
 
 for i in range(1, args.count + 1):
     """Choose a random identity."""
-    if 1 < i < args.count + 1:
+    if i > 1 and args.only in (None, 'address'):
         """Print a space between each identity."""
         print()
 
@@ -104,7 +106,10 @@ for i in range(1, args.count + 1):
         phoneb = str(555)
         phonec = str(randrange(100,200)).zfill(4)
 
-    print(firstname + " " + lastname)
-    print(streetnumber + " " + streetname)
-    print(locationci + ", " + locationst + " " + locationzip)
-    print("(" + phonea + ") " + phoneb + "-" + phonec)
+    if args.only in (None, 'name'):
+        print(firstname + " " + lastname)
+    if args.only in (None, 'address'):
+        print(streetnumber + " " + streetname)
+        print(locationci + ", " + locationst + " " + locationzip)
+    if args.only in (None, 'phone'):
+        print("(" + phonea + ") " + phoneb + "-" + phonec)
